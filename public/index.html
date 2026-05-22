@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico KAMAVALÍ - Gestión del Conocimiento Organizacional</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3D0BDE;
+            --secondary-color: #5c2aef;
+            --success-color: #22c55e;
+            --warning-color: #eab308;
+            --danger-color: #ef4444;
+            --light-bg: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+            color: #1e293b;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .header-section .tagline {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .header-section .objective {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .container-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* SECCIÓN DE DATOS PERSONALES */
+        .personal-data-section {
+            padding: 50px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .personal-data-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .subtitle-info {
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .personal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group-personal {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group-personal label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group-personal input {
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group-personal input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(61, 11, 222, 0.1);
+        }
+
+        .form-group-personal input::placeholder {
+            color: #cbd5e1;
+        }
+
+        .btn-continue {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-continue:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(61, 11, 222, 0.3);
+        }
+
+        /* SECCIÓN DEL DIAGNÓSTICO */
+        .diagnostic-section {
+            padding: 50px 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .diagnostic-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .user-info-bar {
+            background: #f0f4f8;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        .btn-edit {
+            background: none;
+            border: none;
+            color: var(--secondary-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .form-section {
+            margin-bottom: 25px;
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-color);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 600;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .question-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            position: relative;
+            padding: 12px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .option-item:hover {
+            border-color: var(--secondary-color);
+            background: #eff6ff;
+            transform: translateX(3px);
+        }
+
+        .option-item input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .option-item.checked {
+            border-color: var(--secondary-color);
+            background: #dbeafe;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #334155;
+            margin: 0;
+        }
+
+        .button-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-calculate {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(61, 11, 222, 0.3);
+        }
+
+        .btn-calculate:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* RESULTADO */
+        .result-section {
+            padding: 50px 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-section.active {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .result-description {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #475569;
+            text-align: center;
+            padding: 20px;
+            background: #f0f4f8;
+            border-radius: 8px;
+        }
+
+        .progress-bar-container {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .result-recommendation {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .recommendation-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .recommendation-text {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .contact-section {
+            background: var(--primary-color);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .contact-email {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .contact-website {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        .contact-website a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            transition: border-color 0.3s;
+        }
+
+        .contact-website a:hover {
+            border-bottom-color: white;
+        }
+
+        .btn-back {
+            background: #e2e8f0;
+            color: var(--primary-color);
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .btn-back:hover {
+            background: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        .points-badge {
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: var(--primary-color);
+            margin-top: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 1.6rem;
+            }
+
+            .header-section .tagline {
+                font-size: 0.9rem;
+            }
+
+            .container-main {
+                margin: 0 15px;
+            }
+
+            .personal-data-section {
+                padding: 30px 20px;
+            }
+
+            .diagnostic-section {
+                padding: 30px 20px;
+            }
+
+            .result-section {
+                padding: 30px 20px;
+            }
+
+            .result-title {
+                font-size: 1.5rem;
+            }
+
+            .result-icon {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-section">
+        <h1>Diagnóstico KAMAVALÍ</h1>
+        <div class="tagline">Del saber individual al activo organizacional.</div>
+        <div class="objective">
+            Identifica rápidamente en qué estado se encuentra la gestión del conocimiento y el ciclo de aprendizaje dentro de tu empresa.
+        </div>
+    </div>
+
+    <div class="container-main">
+        <!-- SECCIÓN DE DATOS PERSONALES -->
+        <div id="personalDataSection" class="personal-data-section">
+            <h2>Información Personal</h2>
+            <p class="subtitle-info">Antes de comenzar, completa tus datos para que podamos brindarte un diagnóstico personalizado.</p>
+
+            <form id="personalForm" class="personal-form">
+                <div class="form-group-personal">
+                    <label for="fullName">Nombre Completo</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Ej: Juan García López" required>
+                </div>
+
+                <div class="form-group-personal">
+                    <label for="cedula">Cédula</label>
+                    <input type="text" id="cedula" name="cedula" placeholder="Ej: 1234567890" required>
+                </div>
+
+                <div class="form-group-personal">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="Ej: tu@email.com" required>
+                </div>
+
+                <button type="button" class="btn-continue" onclick="startDiagnostic()">
+                    Continuar al Diagnóstico
+                </button>
+            </form>
+        </div>
+
+        <!-- SECCIÓN DEL FORMULARIO DEL DIAGNÓSTICO -->
+        <div id="diagnosticSection" class="diagnostic-section">
+            <div class="user-info-bar">
+                <div class="user-name" id="displayName"></div>
+                <button type="button" class="btn-edit" onclick="editPersonalData()" title="Editar datos">✎</button>
+            </div>
+
+            <form id="diagnosticForm">
+                <!-- Pregunta 1 -->
+                <div class="form-section">
+                    <div class="question-title">
+                        <span class="question-number">1</span>
+                        ¿Existen procesos o tareas críticas que solo una persona sabe realizar?
+                    </div>
+                    <div class="options-group">
+                        <label class="option-item">
+                            <input type="radio" name="q1" value="1" class="option-value">
+                            <span class="option-label">
+                                Sí, varios procesos dependen de una sola persona.
+                                <span class="points-badge">1 punto</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="q1" value="2" class="option-value">
+                            <span class="option-label">
+                                Algunos procesos están parcialmente documentados.
+                                <span class="points-badge">2 puntos</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="q1" value="3" class="option-value">
+                            <span class="option-label">
+                                No, el conocimiento está compartido y accesible.
+                                <span class="points-badge">3 puntos</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="form-section">
+                    <div class="question-title">
+                        <span class="question-number">2</span>
+                        ¿Qué tan rápido puede integrarse y ser productivo un nuevo colaborador?
+                    </div>
+                    <div class="options-group">
+                        <label class="option-item">
+                            <input type="radio" name="q2" value="1" class="option-value">
+                            <span class="option-label">
+                                Más de 3 meses.
+                                <span class="points-badge">1 punto</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="q2" value="2" class="option-value">
+                            <span class="option-label">
+                                Entre 1 y 3 meses.
+                                <span class="points-badge">2 puntos</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="q2" value="3" class="option-value">
+                            <span class="option-label">
+                                Menos de 1 mes gracias a procesos claros y capacitación estructurada.
+                                <span class="points-badge">3 puntos</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="form-section">
+                    <div class="question-title">
+                        <span class="question-number">3</span>
+                        Cuando un empleado clave se va, ¿la empresa pierde conocimiento importante?
+                    </div>
+                    <div class="options-group">
+                        <label class="option-item">
+                            <input type="radio" name="q3" value="1" class="option-value">
+                            <span class="option-label">
+                                Sí, frecuentemente.
+                                <span class="points-badge">1 punto</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="q3" value="2" class="option-value">
+                            <span class="option-label">
+                                A veces ocurre.
+                                <span class="points-badge">2 puntos</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="q3" value="3" class="option-value">
+                            <span class="option-label">
+                                No, el conocimiento permanece documentado y transferido.
+                                <span class="points-badge">3 puntos</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="form-section">
+                    <div class="question-title">
+                        <span class="question-number">4</span>
+                        ¿La empresa documenta aprendizajes, errores resueltos y buenas prácticas?
+                    </div>
+                    <div class="options-group">
+                        <label class="option-item">
+                            <input type="radio" name="q4" value="1" class="option-value">
+                            <span class="option-label">
+                                Rara vez.
+                                <span class="points-badge">1 punto</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="q4" value="2" class="option-value">
+                            <span class="option-label">
+                                Algunas áreas lo hacen.
+                                <span class="points-badge">2 puntos</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="q4" value="3" class="option-value">
+                            <span class="option-label">
+                                Sí, existe una cultura de documentación y mejora continua.
+                                <span class="points-badge">3 puntos</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pregunta 5 -->
+                <div class="form-section">
+                    <div class="question-title">
+                        <span class="question-number">5</span>
+                        ¿Cómo se comparte el conocimiento dentro de la organización?
+                    </div>
+                    <div class="options-group">
+                        <label class="option-item">
+                            <input type="radio" name="q5" value="1" class="option-value">
+                            <span class="option-label">
+                                Depende principalmente de conversaciones informales.
+                                <span class="points-badge">1 punto</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="q5" value="2" class="option-value">
+                            <span class="option-label">
+                                Hay capacitaciones ocasionales.
+                                <span class="points-badge">2 puntos</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="q5" value="3" class="option-value">
+                            <span class="option-label">
+                                Existe un sistema estructurado de aprendizaje y transferencia de conocimiento.
+                                <span class="points-badge">3 puntos</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="button-section">
+                    <button type="button" class="btn-calculate" onclick="calculateDiagnostic()">
+                        Calcular Diagnóstico
+                    </button>
+                    <div class="loading" id="loadingMessage">
+                        Guardando diagnóstico...
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- SECCIÓN DE RESULTADO -->
+        <div id="resultSection" class="result-section">
+            <button type="button" class="btn-back" onclick="backToStart()">
+                ← Volver al Inicio
+            </button>
+
+            <div class="result-icon" id="resultIcon"></div>
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-score" id="resultScore"></div>
+
+            <div class="progress-bar-container">
+                <div class="progress-text">Progreso: <span id="progressText">0/15</span> puntos</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="result-description" id="resultDescription"></div>
+
+            <div class="result-recommendation">
+                <div class="recommendation-title">Recomendación</div>
+                <div class="recommendation-text" id="recommendationText"></div>
+            </div>
+
+            <div class="contact-section">
+                <div class="contact-label">¿Quieres transformar tu organización?</div>
+                <div class="contact-email">hola@kamavali.com</div>
+                <div class="contact-website">
+                    Visítanos en <a href="https://www.kamavali.com" target="_blank">www.kamavali.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startDiagnostic() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const cedula = document.getElementById('cedula').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            if (!fullName || !cedula || !email) {
+                alert('Por favor completa todos los campos.');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                alert('Por favor ingresa un correo electrónico válido.');
+                return;
+            }
+
+            window.userData = { fullName, cedula, email };
+
+            document.getElementById('personalDataSection').style.display = 'none';
+            document.getElementById('diagnosticSection').classList.add('active');
+            document.getElementById('displayName').textContent = 'Hola, ' + fullName.split(' ')[0];
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function editPersonalData() {
+            document.getElementById('diagnosticSection').classList.remove('active');
+            document.getElementById('resultSection').classList.remove('active');
+            document.getElementById('personalDataSection').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function calculateDiagnostic() {
+            const form = document.getElementById('diagnosticForm');
+            const answers = new FormData(form);
+
+            let totalScore = 0;
+            let answeredQuestions = 0;
+            const answers_obj = {};
+
+            for (let [name, value] of answers.entries()) {
+                totalScore += parseInt(value);
+                answeredQuestions++;
+                answers_obj[name] = parseInt(value);
+            }
+
+            if (answeredQuestions < 5) {
+                alert('Por favor responde todas las preguntas antes de calcular.');
+                return;
+            }
+
+            const btn = event.target;
+            btn.disabled = true;
+            document.getElementById('loadingMessage').classList.add('active');
+
+            const data = {
+                nombre: window.userData.fullName,
+                cedula: window.userData.cedula,
+                correo: window.userData.email,
+                q1: answers_obj.q1,
+                q2: answers_obj.q2,
+                q3: answers_obj.q3,
+                q4: answers_obj.q4,
+                q5: answers_obj.q5,
+                total: totalScore,
+                nivel: totalScore <= 5 ? 'Nivel 1' : totalScore <= 10 ? 'Nivel 2' : 'Nivel 3'
+            };
+
+            fetch('/api/diagnostico', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                document.getElementById('loadingMessage').classList.remove('active');
+                btn.disabled = false;
+
+                if (result.success) {
+                    document.getElementById('diagnosticSection').classList.remove('active');
+                    displayResults(totalScore);
+                } else {
+                    alert('Error al guardar el diagnóstico: ' + (result.error || 'Error desconocido'));
+                }
+            })
+            .catch(error => {
+                document.getElementById('loadingMessage').classList.remove('active');
+                btn.disabled = false;
+                console.error('Error:', error);
+                alert('Error de conexión al servidor');
+            });
+        }
+
+        function backToStart() {
+            document.getElementById('resultSection').classList.remove('active');
+            document.getElementById('diagnosticSection').classList.remove('active');
+            document.getElementById('personalDataSection').style.display = 'block';
+
+            document.getElementById('fullName').value = '';
+            document.getElementById('cedula').value = '';
+            document.getElementById('email').value = '';
+
+            document.querySelectorAll('#diagnosticForm input[type="radio"]').forEach(input => {
+                input.checked = false;
+            });
+            document.querySelectorAll('.option-item').forEach(item => {
+                item.classList.remove('checked');
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function displayResults(score) {
+            const resultSection = document.getElementById('resultSection');
+            const resultIcon = document.getElementById('resultIcon');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultScore = document.getElementById('resultScore');
+            const resultDescription = document.getElementById('resultDescription');
+            const recommendationText = document.getElementById('recommendationText');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+
+            let icon = '';
+            let title = '';
+            let description = '';
+            let recommendation = '';
+
+            progressText.textContent = score + '/15';
+            progressFill.style.width = (score / 15) * 100 + '%';
+
+            if (score >= 0 && score <= 5) {
+                icon = '🔴';
+                title = 'Conocimiento Riesgoso';
+                description = 'La organización depende del conocimiento individual y enfrenta alto riesgo de pérdida de experiencia, reprocesos y baja escalabilidad.';
+                recommendation = 'Es momento de capturar y organizar el conocimiento crítico de la empresa antes de que se pierda. En KAMAVALÍ ayudamos a transformar el conocimiento individual en un activo organizacional accesible y escalable mediante metodologías de gestión del conocimiento e inteligencia artificial.';
+            } else if (score >= 6 && score <= 10) {
+                icon = '🟡';
+                title = 'Conocimiento en Transición';
+                description = 'La empresa ya tiene iniciativas de aprendizaje y documentación, pero aún existen brechas importantes.';
+                recommendation = 'La organización tiene bases importantes, pero necesita consolidar sus procesos de aprendizaje y transferencia de conocimiento. En KAMAVALÍ diseñamos rutas de aprendizaje, estructuramos el conocimiento interno y ayudamos a escalarlo con IA para fortalecer la continuidad y el crecimiento empresarial.';
+            } else if (score >= 11 && score <= 15) {
+                icon = '🟢';
+                title = 'Organización que Aprende';
+                description = 'La empresa cuenta con prácticas maduras de gestión del conocimiento y aprendizaje organizacional.';
+                recommendation = 'Tu empresa ya tiene una base sólida para convertirse en una organización impulsada por el conocimiento. En KAMAVALÍ ayudamos a potenciar este nivel mediante automatización, plataformas de aprendizaje e inteligencia artificial para convertir el conocimiento en una ventaja competitiva sostenible.';
+            }
+
+            resultIcon.textContent = icon;
+            resultTitle.textContent = title;
+            resultScore.textContent = score + ' / 15 puntos';
+            resultDescription.textContent = description;
+            recommendationText.textContent = recommendation;
+
+            resultSection.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('change', function(e) {
+            if (e.target.name.startsWith('q')) {
+                const parent = e.target.closest('.option-item');
+                const siblings = parent.parentElement.querySelectorAll('.option-item');
+                siblings.forEach(sibling => sibling.classList.remove('checked'));
+                parent.classList.add('checked');
+            }
+        });
+    </script>
+</body>
+</html>
